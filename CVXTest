@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Alternant BTS CIEL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000;
+            color: #e7e9ea;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #000;
+            min-height: 100vh;
+            border-left: 1px solid #2f3336;
+            border-right: 1px solid #2f3336;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #2f3336;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .profile-section {
+            padding: 0;
+            border-bottom: 1px solid #2f3336;
+        }
+
+        .profile-banner {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-banner::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px);
+            animation: matrix 20s linear infinite;
+        }
+
+        @keyframes matrix {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        .profile-info {
+            padding: 16px;
+            position: relative;
+        }
+
+        .profile-pic {
+            width: 134px;
+            height: 134px;
+            border-radius: 50%;
+            border: 4px solid #000;
+            margin-top: -67px;
+            background: linear-gradient(135deg, #1da1f2 0%, #0d8bd9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .profile-name {
+            margin-top: 12px;
+        }
+
+        .profile-name h2 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .profile-username {
+            color: #71767b;
+            font-size: 15px;
+        }
+
+        .profile-bio {
+            margin-top: 12px;
+            font-size: 15px;
+        }
+
+        .profile-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+            color: #71767b;
+            font-size: 15px;
+        }
+
+        .profile-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #2f3336;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 16px;
+            text-align: center;
+            color: #71767b;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            transition: background-color 0.2s;
+        }
+
+        .tab:hover {
+            background-color: #080808;
+        }
+
+        .tab.active {
+            color: #e7e9ea;
+            font-weight: 700;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: #1d9bf0;
+            border-radius: 2px;
+        }
+
+        .post {
+            padding: 16px;
+            border-bottom: 1px solid #2f3336;
+            transition: background-color 0.2s;
+        }
+
+        .post:hover {
+            background-color: #080808;
+        }
+
+        .post-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .post-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .post-content {
+            flex: 1;
+        }
+
+        .post-author {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .post-date {
+            color: #71767b;
+            font-size: 15px;
+        }
+
+        .post-text {
+            margin-top: 4px;
+            font-size: 15px;
+            white-space: pre-line;
+        }
+
+        .post-tags {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background-color: #1a1a1a;
+            color: #1d9bf0;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            border: 1px solid #2f3336;
+        }
+
+        .post-image {
+            margin-top: 12px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #2f3336;
+        }
+
+        .post-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .skill-bar {
+            margin-top: 8px;
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1d9bf0 0%, #667eea 100%);
+            border-radius: 8px;
+            transition: width 1s ease;
+        }
+
+        .post {
+            display: none;
+        }
+
+        .post.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Profil</h1>
+        </div>
+
+        <div class="profile-section">
+            <div class="profile-banner"></div>
+            <div class="profile-info">
+                <div class="profile-pic">🔐</div>
+                <div class="profile-name">
+                    <h2>Votre Nom</h2>
+                    <div class="profile-username">@ciel_alternant</div>
+                </div>
+                <div class="profile-bio">
+                    Alternant en BTS CIEL 🎓 | Passionné par la cybersécurité, les réseaux et l'électronique | Ethical Hacking & Infrastructure 🔒
+                </div>
+                <div class="profile-meta">
+                    <span>📍 Votre ville, France</span>
+                    <span>🗓️ En formation depuis 2024</span>
+                    <span>💼 Recherche alternance</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="filterPosts('all')">Tous</div>
+            <div class="tab" onclick="filterPosts('project')">Projets</div>
+            <div class="tab" onclick="filterPosts('skill')">Compétences</div>
+        </div>
+
+        <div class="post" data-category="info">
+            <div class="post-header">
+                <div class="post-icon">💻</div>
+                <div class="post-content">
+                    <div>
+                        <span class="post-author">Formation</span>
+                        <span class="post-date">• Actuel</span>
+                    </div>
+                    <div class="post-text">BTS CIEL - Cybersécurité, Informatique et réseaux, ÉLectronique
+
+📚 Option RISC (Réseaux Informatiques et Systèmes Communicants)
+🎯 Alternance en entreprise
+🔧 Spécialisation en sécurité des systèmes et réseaux</div>
+                    <div class="post-tags">
+                        <span class="tag">#BTS</span>
+                        <span class="tag">#CIEL</span>
+                        <span class="tag">#Alternance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="post" data-category="skill">
+            <div class="post-header">
+                <div class="post-icon">🛡️</div>
+                <div class="post-content">
+                    <div>
+                        <span class="post-author">Compétences Techniques</span>
+                        <span class="post-date">• Mise à jour continue</span>
+                    </div>
+                    <div class="post-text">🔐 Cybersécurité
+• Analyse de vulnérabilités
+• Tests de pénétration (Pentesting)
+• Configuration pare-feu et VPN</div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 75%"></div>
+                    </div>
+                    <div class="post-text" style="margin-top: 16px">🌐 Réseaux & Infrastructure
+• Configuration routeurs/switchs
+• Protocoles TCP/IP, DNS, DHCP
+• Architecture réseau LAN/WAN</div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 80%"></div>
+                    </div>
+                    <div class="post-tags">
+                        <span class="tag">#Linux</span>
+                        <span class="tag">#Windows</span>
+                        <span class="tag">#Cisco</span>
+                        <span class="tag">#Wireshark</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="post" data-category="project">
+            <div class="post-header">
+                <div class="post-icon">⚡</div>
+                <div class="post-content">
+                    <div>
+                        <span class="post-author">Projet #1</span>
+                        <span class="post-date">• 2024</span>
+                    </div>
+                    <div class="post-text">Infrastructure réseau sécurisée pour PME
+
+Mise en place d'une architecture réseau complète avec segmentation VLAN, configuration de pare-feu et politique de sécurité.
+
+✅ Segmentation réseau
+✅ Contrôle d'accès
+✅ Monitoring 24/7</div>
+                    <div class="post-tags">
+                        <span class="tag">#Networking</span>
+                        <span class="tag">#Security</span>
+                        <span class="tag">#VLAN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="post" data-category="project">
+            <div class="post-header">
+                <div class="post-icon">🎯</div>
+                <div class="post-content">
+                    <div>
+                        <span class="post-author">Projet #2</span>
+                        <span class="post-date">• 2024</span>
+                    </div>
+                    <div class="post-text">Audit de sécurité & Pentest
+
+Réalisation d'un audit complet de sécurité sur environnement de test avec identification des vulnérabilités et recommandations.
+
+🔍 Scan de vulnérabilités
+🎭 Social Engineering
+📊 Rapport détaillé</div>
+                    <div class="post-tags">
+                        <span class="tag">#Pentest</span>
+                        <span class="tag">#Audit</span>
+                        <span class="tag">#Kali</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="post" data-category="skill">
+            <div class="post-header">
+                <div class="post-icon">🖥️</div>
+                <div class="post-content">
+                    <div>
+                        <span class="post-author">Compétences Programmation</span>
+                        <span class="post-date">• En développement</span>
+                    </div>
+                    <div class="post-text">💾 Langages maîtrisés:
+
+• Python - Scripting & automatisation
+• Bash/PowerShell - Administration système
+• HTML/CSS/JS - Développement web
+• SQL - Gestion de bases de données</div>
+                    <div class="post-tags">
+                        <span class="tag">#Python</span>
+                        <span class="tag">#Bash</span>
+                        <span class="tag">#Scripting</span>
+                        <span class="tag">#Automation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="post active" data-category="info">
+            <div class="post-header">
+                <div class="post-icon">🏆</div>
+                <div class="post-content">
+                    <div>
+                        <span class="post-author">Certifications & Objectifs</span>
+                        <span class="post-date">• Roadmap</span>
+                    </div>
+                    <div class="post-text">🎖️ Certifications visées:
+
+✅ BTS CIEL (en cours)
+🎯 CompTIA Network+
+🎯 Cisco CCNA
+🎯 CEH - Certified Ethical Hacker
+
+Toujours en apprentissage continu! 🚀</div>
+                    <div class="post-tags">
+                        <span class="tag">#Certification</span>
+                        <span class="tag">#Learning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="post active" data-category="info">
+            <div class="post-header">
+                <div class="post-icon">📧</div>
+                <div class="post-content">
+                    <div>
+                        <span class="post-author">Contact</span>
+                        <span class="post-date">• N'hésitez pas!</span>
+                    </div>
+                    <div class="post-text">💼 Ouvert aux opportunités d'alternance!
+
+📧 votre.email@exemple.fr
+🔗 LinkedIn: votre-profil
+🐙 GitHub: votre-username
+
+Disponible pour échanger sur des projets en cybersécurité et réseaux! 🤝</div>
+                    <div class="post-tags">
+                        <span class="tag">#OpenToWork</span>
+                        <span class="tag">#Alternance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterPosts(category) {
+            const posts = document.querySelectorAll('.post');
+            const tabs = document.querySelectorAll('.tab');
+            
+            // Mettre à jour les onglets actifs
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filtrer les posts
+            posts.forEach(post => {
+                const postCategory = post.getAttribute('data-category');
+                
+                if (category === 'all') {
+                    // Pour "Tous", afficher seulement les infos générales
+                    if (postCategory === 'info') {
+                        post.classList.add('active');
+                    } else {
+                        post.classList.remove('active');
+                    }
+                } else if (postCategory === category) {
+                    post.classList.add('active');
+                } else {
+                    post.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
+
